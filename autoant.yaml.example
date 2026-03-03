@@ -1,0 +1,68 @@
+
+global:
+    debug: false
+    logfile: autoant.log
+
+# mqtt is not used much right now
+mqtt:
+    host: 127.0.0.1
+    port: 1883
+    user: user
+    pass: pass
+    identity: autoant
+
+
+autoant:
+    rig:
+        # rig can be connected directly using USB serial, or via rigctld UDP
+        #device: /dev/ttyUSB0
+        device: 127.0.0.1:4532
+        speed: 19200
+        # rigctl is model 2, obtain with rigctl -l
+        model: 2
+
+        n1mm_udp:
+            name: RF2K-S
+            address: 10.0.0.55
+            port: 15049
+
+        switch:
+            name: ant-sw1
+            url: http://10.0.0.56/
+            bandmap:
+               # freq in kHz
+               # 10/18 MHz dipole
+               - freq_low: 10000
+                 freq_high: 11000
+                 antenna: 3
+               - freq_low: 17000
+                 freq_high: 20000
+                 antenna: 3
+               # 160m loop
+               - freq_low: 1600
+                 freq_high: 1900
+                 antenna: 2
+               - freq_low: 4000
+                 freq_high: 6500
+                 antenna: 1
+               # HF8V vertical
+               - freq_low: 3000
+                 freq_high: 4000
+                 antenna: 1
+               - freq_low: 6000
+                 freq_high: 7400
+                 antenna: 1
+               - freq_low: 13500
+                 freq_high: 18000
+                 antenna: 1
+               - freq_low: 20000
+                 freq_high: 22000
+                 antenna: 1
+               - freq_low: 22000
+                 freq_high: 25000
+                 antenna: 1
+               - freq_low: 25000
+                 freq_high: 30000
+                 antenna: 1
+            
+
